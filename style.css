@@ -1,0 +1,555 @@
+/* 
+   1. ПЕРЕМЕННЫЕ И ТЕМЫ 
+   Это наша "палитра". Мы заранее создаем цвета и настройки, 
+   чтобы потом использовать их по всему коду через var().
+*/
+   :root {
+    /* Темная тема (по умолчанию) */
+    --bg-primary: #0b132b; /* Глубокий темно-синий фон страницы */
+    --bg-secondary: #1c2541; /* Фон для панелей, меню и блоков */
+    --bg-card: #2d3748; /* Цвет "рубашки" карточки при перевороте */
+    --text-main: #ffffff; /* Основной белый текст */
+    --text-muted: #94a3b8;  /* Серый текст для второстепенных подписей */
+       /* Акцентные цвета */
+    --accent-blue: #3a86ff;/* Яркий синий для кнопок и фокуса */
+    --accent-purple: #9333ea; /* Фиолетовый для градиентов */
+    --success: #10b981; /* Зеленый (для кнопок "Помню" и успеха) */
+    --danger: #ef4444; /* Красный (для ошибок и кнопки "Забыл") */
+    /* Декор и эффекты */
+    --gradient: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Тень для эффекта объема блоков */
+    --radius: 12px; /* Стандартное скругление углов */
+    --radius-lg: 24px; /* Большое скругление для карточек и модалок */
+    --transition: 0.3s ease; /* Плавность всех анимаций (0.3 секунды) */
+}
+
+body.light-theme {
+    /*Светлая тема: когда JavaScript добавляет класс .light-theme к тегу body, 
+    эти переменные переопределяются на светлые оттенки.
+ */
+    --bg-primary: #f1f5f9;  /* Светло-серый фон */
+    --bg-secondary: #ffffff; /* Чисто белый фон панелей */
+    --bg-card: #e2e8f0; /* Светлая изнанка карточек */
+    --text-main: #0f172a; 
+    --text-muted: #64748b;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* 
+   2. БАЗОВЫЕ СТИЛИ 
+   Установки, которые касаются всего сайта сразу.
+*/
+* { 
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {   /* Шрифт: используем системные шрифты Apple/Windows для скорости */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    line-height: 1.5; /* Расстояние между строками текста для читаемости */
+    /* Плавный переход цвета при смене темы */
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.hidden {/* Универсальный класс для скрытия элементов (display: none убирает их совсем) */
+    display: none !important;
+}
+
+/* 
+   3. Компоненты интерфейса
+    */
+/* Кнопки */
+.btn-primary {/* Основная синяя кнопка */
+    background: var(--accent-blue);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn-secondary { /* Второстепенная прозрачная кнопка с рамкой */
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--accent-blue);
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    background: rgba(58, 134, 255, 0.1); /* Легкая синяя подсветка при наведении */
+}
+
+.btn-success { /* Специальные кнопки оценки */
+    background: var(--success);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-fail { /* Кнопка добавления с градиентом */
+    background: var(--danger);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-add {
+    background: var(--gradient);
+    color: white;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-control {
+    background: var(--accent-blue);
+    color: white;
+    padding: 14px 40px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.btn-logout {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-left: 15px;
+}
+
+.btn-logout:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* Поля ввода */
+input, select {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 8px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-primary);
+    color: var(--text-main);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+input:focus, select:focus {
+    border-color: var(--accent-blue);
+}
+
+/* 
+   4. Авторизация
+ */
+.auth-wrapper {
+    display: flex;  /* Делит экран на две части (левую и правую) */
+    height: 100vh;  /* Растягивает на всю высоту окна браузера */
+}
+
+.auth-left {  /* Занимает 50% ширины */
+    flex: 1;
+    background: var(--gradient);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.auth-form {
+    flex: 1;
+    background: var(--bg-secondary);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10%;
+}
+
+.auth-link {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.auth-link a {
+    color: var(--accent-blue);
+    text-decoration: none;
+}
+ /* 
+   5. ВЫБОР ЯЗЫКА 
+   Стили для страницы language.html
+*/
+.page-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.selection-container {
+    text-align: center;
+}
+
+.selection-title {
+    margin-bottom: 40px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.lang-grid {
+    display: flex;
+    gap: 30px; /* Расстояние между карточками языков */
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.lang-card {
+    width: 280px;
+    height: 280px;
+    background: var(--gradient);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.lang-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.lang-name {
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+}
+ /* 
+   6. МАКЕТ ПРИЛОЖЕНИЯ 
+   Верхняя и боковая панели
+*/
+.topbar {
+    height: 70px;
+    background: var(--bg-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.divider {
+    color: var(--text-muted);
+    margin: 0 5px;
+}
+
+.app-layout {
+    display: flex;
+    min-height: calc(100vh - 70px); /* Высота экрана минус высота шапки */
+}
+
+.sidebar {
+    width: 280px;
+    background: var(--bg-secondary);
+    padding: 30px 20px;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-btn {
+    width: 100%;
+    padding: 14px;
+    text-align: left;
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+
+.nav-btn:hover {
+    background: rgba(58, 134, 255, 0.1);
+    border-color: var(--accent-blue);
+}
+
+.mini-stats {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--success);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+
+/* 
+   7. КАРТОЧКИ СЛОВАРЯ (3D анимация) 
+*/
+.section-header {
+    display: flex;
+    justify-content: space-between;  /* Авто-создание колонок шириной минимум 160px */
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+}
+
+.flip-card {
+    perspective: 1000px; /* Создает 3D-пространство для вращения */
+    height: 160px;
+    cursor: pointer;
+}
+
+.flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s; /* Плавность поворота */
+    transform-style: preserve-3d;  /* Позволяет дочерним элементам быть в 3D */
+}
+
+.flip-card.flipped .flip-inner { /* Класс .flipped поворачивает внутреннюю часть на 180 градусов */
+    transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Прячет "изнанку" стороны при повороте */
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.flip-front {
+    background: var(--gradient);
+    color: white;
+}
+
+.flip-back {
+    background: var(--bg-card);
+    transform: rotateY(180deg); /* Изначально спина повернута от пользователя */
+}
+
+/* 
+   8. ТРЕНИРОВКА 
+*/
+
+.study-wrapper {
+    max-width: 450px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.study-wrapper .flip-card {
+    width: 100%;
+    height: 300px;
+    margin-bottom: 30px; /* В режиме тренировки карточка больше */
+}
+
+.rate-panel {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.rate-question {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.rate-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+/* 
+   9. СТАТИСТИКА 
+*/
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 600px;
+}
+
+.stat-box {
+    background: var(--bg-secondary);
+    padding: 30px;
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.stat-box.wide {
+    grid-column: 1 / -1; /* Растягивает блок на всю ширину (две колонки) */
+}
+
+.stat-title {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.progress-large {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+/* 
+   10. Настройки
+    */
+.settings-group {
+    background: var(--bg-secondary);
+    padding: 30px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    max-width: 500px;
+}
+
+.settings-group h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.confirm-block {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--danger);
+}
+
+.confirm-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--danger);
+    font-size: 0.875rem;
+}
+
+/* 
+   11. Модальные окна
+    */
+.modal-overlay {
+    position: fixed; /* Зафиксировано на одном месте при скролле */
+    inset: 0; /* Растянуть на весь экран */
+    background: rgba(0, 0, 0, 0.8); /* Полупрозрачный черный фон */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Поверх всех элементов */
+    backdrop-filter: blur(4px); /* Размывает фон за окном (эффект стекла) */
+}
+
+.modal-window {
+    background: var(--bg-secondary);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 400px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}

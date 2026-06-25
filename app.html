@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlashCards App</title>  <!-- Подключение файла со стилями оформления -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="initApp()">
+    <header class="topbar">  <!--  (Шапка сайта) -->
+        <div class="brand">FlashCards</div>
+        <div class="user-panel">
+            <span id="displayName">Пользователь</span> <!-- Сюда JS вставит имя текущего пользователя -->
+            <span class="divider">|</span>
+            <span id="displayLang">--</span>            <!-- Здесь будет отображаться код языка (EN, FR, CN) -->
+            <button class="btn-logout" onclick="logout()">Выйти</button>   <!-- Кнопка выхода из аккаунта -->
+        </div>
+    </header>
+
+    <div class="app-layout">  <!-- ОСНОВНОЙ КОНТЕЙНЕР ПРИЛОЖЕНИЯ -->
+        <aside class="sidebar">     <!-- БОКОВАЯ ПАНЕЛЬ (Навигация) -->
+            <nav class="nav-menu"> <!-- Кнопки переключения между разделами сайта -->
+                <button class="nav-btn" onclick="showSection('library')">Мой словарь</button>
+                <button class="nav-btn" onclick="showSection('study')">Тренировка</button>
+                <button class="nav-btn" onclick="showSection('stats')">Статистика</button>
+                <button class="nav-btn" onclick="showSection('profile')">Настройки</button>
+            </nav>
+            <div class="mini-stats"> <!-- мини индикатор прогремма внизу меню -->
+                <div class="stat-label">Прогресс</div>
+                <div class="progress-bar">
+                    <div id="miniProgress" class="progress-fill"></div>  <!-- Полоса, которая будет заполняться через JS -->
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">  <!--  (Здесь меняются разделы) -->
+            <!-- Раздел: Словарь -->
+            <section id="library" class="section">
+                <div class="section-header">
+                    <h2>Мои карточки</h2>
+                    <button class="btn-add" onclick="openModal()">Добавить слово</button> <!-- Кнопка открывает модальное окно добавления слова -->
+                </div>
+                <div id="cardsContainer" class="cards-grid"></div>  <!-- Сетка, куда JS будет отрисовывать все карточки пользователя -->
+            </section>
+
+            <!-- Раздел: Тренировка -->
+            <section id="study" class="section hidden">
+                <div class="study-wrapper">
+                    <div class="flip-card" id="studyCard"><!-- Сама карточка, которая умеет переворачиваться -->
+                        <div class="flip-inner">
+                            <div class="flip-front" id="cardFront">Загрузка...</div><!-- Лицевая сторона (слово на иностранном) -->
+                            <div class="flip-back" id="cardBack">...</div>  <!-- Обратная сторона (перевод) -->
+                        </div>
+                    </div>
+                    
+                    <button id="btnFlip" class="btn-control" onclick="flipCard()">Перевернуть</button> <!-- Кнопка, чтобы увидеть перевод -->
+                    
+                    <div id="rateControls" class="rate-panel hidden"> <!-- панель оценки (появляется после переворота) -->
+                        <p class="rate-question">Вы знали это слово?</p>
+                        <div class="rate-buttons"> <!-- Кнопка "Забыл" (сбросит интервал повторения) -->
+                            <button class="btn-fail" onclick="rateWord(false)">Забыл</button>
+                            <button class="btn-success" onclick="rateWord(true)">Помню</button>  <!-- Кнопка "Помню" (увеличит интервал повторения) -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел: Статистика -->
+            <section id="stats" class="section hidden">
+                <h2>Статистика обучения</h2>
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-title">Всего слов</div>
+                        <div id="statTotal" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-title">К повторению сегодня</div>
+                        <div id="statDue" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-box wide">  <!-- Большая полоса общего прогресса -->
+                        <div class="stat-title">Общий прогресс</div>
+                        <div class="progress-large">
+                            <div id="mainProgress" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Раздел: Настройки -->
+            <section id="profile" class="section hidden">
+                <h2>Настройки профиля</h2>
+                
+                <div class="settings-group">     <!-- Смена темы оформления -->
+                    <h3>Внешний вид</h3>
+                    <button class="btn-secondary" onclick="toggleTheme()">Сменить тему (Светлая/Темная)</button>
+                </div>
+
+                <div class="settings-group"> <!-- Выбор другого языка обучения -->
+                    <h3>Язык обучения</h3>
+                    <select id="langSelector" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="fr">Français</option>
+                        <option value="cn">中文</option>
+                    </select>
+                </div>
+
+                <div class="settings-group"> <!-- Изменение персональных данных (Email и Пароль) -->
+                    <h3>Изменить данные</h3>
+                    <input type="email" id="newEmail" placeholder="Новый email">
+                    <input type="password" id="newPass" placeholder="Новый пароль">
+                    <div class="confirm-block">
+                        <label class="confirm-label">Для сохранения введите текущий пароль:</label>
+                        <input type="password" id="currentPass" placeholder="Текущий пароль">
+                    </div>
+                    <button class="btn-primary" onclick="updateProfile()">Сохранить изменения</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="modal" class="modal-overlay hidden">
+        <div class="modal-window">
+            <h3>Добавить новое слово</h3>
+            <input type="text" id="inputWord" placeholder="Слово"> <!-- Поля ввода для нового слова и его перевода -->
+            <input type="text" id="inputTrans" placeholder="Перевод">
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="addNewCard()">Добавить</button><!-- Подтверждение добавления -->
+                <button class="btn-secondary" onclick="closeModal()">Отмена</button> <!-- Закрытие окна без сохранения -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

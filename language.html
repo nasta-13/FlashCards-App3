@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор языка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-center"> <!-- Класс page-center в CSS настроен так, чтобы всё содержимое было ровно по центру экрана -->
+    <div class="selection-container">  <!-- Главный контейнер для выбора -->
+        <h2 class="selection-title">Выберите язык обучения</h2>
+        <div class="lang-grid">  <!-- Сетка (Grid) для карточек языков -->
+            <div class="lang-card" onclick="selectLanguage('en')"> <!-- КАРТОЧКА 1: Английский -->
+                <!-- При клике вызывается функция selectLanguage и ей передается текст 'en' -->
+                <span class="lang-name">English</span>
+            </div>
+            <div class="lang-card" onclick="selectLanguage('fr')">
+                <!-- КАРТОЧКА 2: Французский -->
+                <!-- Передает текст 'fr' в скрипт -->
+                <span class="lang-name">Français</span>
+            </div>
+            <div class="lang-card" onclick="selectLanguage('cn')"><!-- КАРТОЧКА 3: Китайский -->
+                <!-- Передает текст 'cn' в скрипт -->
+                <span class="lang-name">中文</span>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>  <!-- Подключаем скрипт, чтобы функция selectLanguage заработала -->
+</body>
+</html>

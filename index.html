@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - FlashCards</title>
+    <link rel="stylesheet" href="style.css">    <!-- Подключаем тот же файл стилей, что и в основном приложении -->
+
+</head>
+<body>
+    <div class="auth-wrapper"><!-- Главная обертка для страницы авторизации -->
+        <div class="auth-left"> <!--  Приветственный блок с градиентом -->
+            <h1>FlashCards</h1>
+            <p>Изучайте языки методом интервальных повторений</p>
+        </div>
+        <div class="auth-form"> <!-- ПРАВАЯ ЧАСТЬ: Формы для ввода данных -->
+            <div id="loginBlock"> <!-- БЛОК ВХОДА (виден по умолчанию) -->
+                <h2>Вход в систему</h2>
+                <input type="email" id="loginEmail" placeholder="Email" required> <!-- Поля ввода для почты и пароля -->
+                <input type="password" id="loginPass" placeholder="Пароль" required>
+                <button class="btn-primary" onclick="login()">Войти</button> <!-- При нажатии вызывается функция login() из script.js -->
+                <p class="auth-link">Нет аккаунта? <a href="#" onclick="toggleAuthMode(true)">Зарегистрироваться</a></p> <!-- Ссылка для переключения на форму регистрации -->
+            </div>
+            
+            <div id="regBlock" class="hidden"> <!-- БЛОК РЕГИСТРАЦИИ (скрыт при загрузке с помощью класса hidden) -->
+                <h2>Создание аккаунта</h2>
+                <input type="text" id="regName" placeholder="Ваше имя" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="password" id="regPass" placeholder="Пароль" required>
+                <button class="btn-primary" onclick="register()">Создать</button>  <!-- При нажатии вызывается функция register() из script.js -->
+                <p class="auth-link">Уже есть аккаунт? <a href="#" onclick="toggleAuthMode(false)">Войти</a></p> <!-- Ссылка для возврата к форме входа -->
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
